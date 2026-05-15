@@ -26,5 +26,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/bookings', [BookingController::class, 'index']);
     Route::get('/tutor/bookings', [BookingController::class, 'tutorBookings']);
     Route::patch('bookings/{booking}/status', [BookingController::class, 'updateStatus']);
-    
+    Route::post('/user/profile-picture', [AuthController::class, 'uploadProfilePicture']);
+    Route::post('/user/profile', [AuthController::class, 'update']);
+    Route::get('user/me', [AuthController::class, 'userInfo']);
+    Route::get('/user-info', [AuthController::class, 'userInfo']);
+    Route::put('/update', [AuthController::class, 'update']);
+    Route::delete('/bookings/{booking}', [BookingController::class, 'destroy']);
     });

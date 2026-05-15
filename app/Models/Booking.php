@@ -24,7 +24,7 @@ class Booking extends Model
     }
 
     public function unit(){
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Unit::class);
     }
 
 

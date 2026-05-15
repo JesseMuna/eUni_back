@@ -70,7 +70,10 @@ class TutorUnitController extends Controller
 
         })
         ->where('role','tutor')
-        ->select('id', 'name' , 'university', 'description', 'sessionLength')
+        ->select('id', 'name' , 'university', 'description', 'sessionLength', 'phoneNumber')
+        ->with(['tutoringUnits' => function ($query) {                                       
+                $query->select('units.id', 'units.name', 'units.course_id')->with('course:id,name');
+            }])
         ->get();
         
         return response()->json(['tutors' => $tutors]);

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('phoneNumber');
             $table->string('description')->nullable();
             $table->string('sessionLength')->nullable();
+            $table->string('profilePicture')->nullable();
             $table->rememberToken(); 
             $table->timestamps();
         });

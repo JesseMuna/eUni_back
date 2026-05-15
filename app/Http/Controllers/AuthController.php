@@ -21,6 +21,7 @@ class AuthController extends Controller
             'role' => 'required',
             'description' => 'nullable|string',
             'sessionLength' => 'nullable|string',
+            'profilePicture' => 'image|nullable'
 
 
         ]);
@@ -34,6 +35,7 @@ class AuthController extends Controller
         $user->role = $validated['role'];
         $user->sessionLength = $validated['sessionLength'] ?? null;
         $user->description = $validated['description'] ?? null;
+        $user->profilePicture = $validated['profilePicture'] ?? null;
 
 
 
@@ -86,12 +88,12 @@ class AuthController extends Controller
     }
 
     public function userInfo(){
-        return response()->json(auth()->user);
+        return response()->json(['user' => auth()->user()]);
     }
 
     public function updateDescription(Request $request){
         $request->validate([
-            'description' => 'nullable|string|max:500'
+            'description' => 'nullable|string'
 
         ]);
 
@@ -125,6 +127,24 @@ class AuthController extends Controller
         $user->save();
 
         return response()->json(['user' => $user]);
+    }
+
+    public function uploadProfilePicture(Request $request){
+        $request->validate([
+            'profilePicture' => 'required|image'
+
+            ]);
+
+        $path = $request->file('profilePicture')->store('profile-pictures', 'public');
+
+        $request->user()->update([
+            'profilePicture' => $path
+        ]);
+
+        return response()->json([
+            'profilePicture' => $path
+        ]);
+
     }
 }
 

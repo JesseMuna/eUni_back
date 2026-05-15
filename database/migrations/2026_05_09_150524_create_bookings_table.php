@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('student_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('tutor_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('unit_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('unit_id')->constrained()->restrictOnDelete();            
             $table->enum('session_length', ['30 mins','1 hour','1.5 hours','2 hours']);
             $table->dateTime('scheduled_at')->nullable();
             $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
